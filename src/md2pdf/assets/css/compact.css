@@ -1,0 +1,48 @@
+/* md2pdf — Compact Light Technical Theme Override */
+
+html, body {
+  font-size: 9pt;
+  line-height: 1.56;
+}
+
+h1 {
+  font-size: 15.5pt;
+  margin: 15pt 0 7pt;
+}
+
+h2 {
+  font-size: 12pt;
+  margin: 14pt 0 6pt;
+}
+
+h3 {
+  font-size: 10.2pt;
+  margin: 11pt 0 4pt;
+}
+
+p {
+  margin-bottom: 6.5pt;
+}
+
+table {
+  font-size: 8.3pt;
+  line-height: 1.4;
+}
+
+th {
+  padding: 5pt 6.5pt;
+}
+
+td {
+  padding: 4.5pt 6.5pt;
+}
+
+.code-block pre {
+  font-size: 7.8pt;
+  line-height: 1.45;
+}
+
+.mermaid-block {
+  margin: 9pt 0 10pt;
+  padding: 8pt;
+}

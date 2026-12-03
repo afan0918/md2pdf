@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ doc.title }}</title>
+  <style>
+{{ combined_css | safe }}
+  </style>
+  {% if mermaid_js_uri %}
+  <script src="{{ mermaid_js_uri }}"></script>
+  {% endif %}
+  <script>
+{{ layout_fix_js | safe }}
+  </script>
+</head>
+<body>
+  {% if config.toc %}
+  <section class="toc-page">
+    <header class="report-banner">
+      <div class="report-eyebrow">{{ doc.metadata.get("category") or "Technical Report" }}</div>
+      <h1 class="report-title">{{ doc.title }}</h1>
+      {% if doc.metadata.get("subtitle") or doc.metadata.get("description") %}
+      <p class="report-subtitle">{{ doc.metadata.get("subtitle") or doc.metadata.get("description") }}</p>
+      {% endif %}
+      <div class="report-meta">
+        {% if doc.metadata.get("author") %}
+        <span class="report-meta-item"><strong>Author:</strong> {{ doc.metadata.get("author") }}</span>
+        {% endif %}
+        <span class="report-meta-item"><strong>Date:</strong> {{ doc.metadata.get("date") or today }}</span>
+        {% if doc.metadata.get("version") %}
+        <span class="report-meta-item"><strong>Version:</strong> {{ doc.metadata.get("version") }}</span>
+        {% endif %}
+        {% if doc.mermaid_count > 0 %}
+        <span class="report-meta-item"><strong>Diagrams:</strong> {{ doc.mermaid_count }}</span>
+        {% endif %}
+      </div>
+    </header>
+
+    {% if doc.toc_items %}
+    <nav class="toc-box" aria-label="Table of Contents">
+      <h2 class="toc-heading">目錄 / Table of Contents</h2>
+      <ul class="toc-list">
+        {% for item in doc.toc_items %}
+        {% set lvl = [1, [item.level, 3] | min] | max %}
+        <li class="toc-item toc-level-{{ lvl }}">
+          <a href="#{{ item.anchor }}">
+            <span class="toc-bullet">{{ "▪" if lvl <= 2 else "–" }}</span>
+            <span class="toc-text">{{ item.title }}</span>
+            <span class="toc-dots" aria-hidden="true"></span>
+            <span class="toc-page-num" data-anchor="{{ item.anchor }}"></span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  <main class="doc-body">
+    {{ doc.body_html | safe }}
+  </main>
+</body>
+</html>
