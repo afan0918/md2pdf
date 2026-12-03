@@ -3,6 +3,7 @@ name = "md2pdf"
 version = "0.1.0"
 description = "Convert Markdown with heavy tables, Mermaid diagrams, and code blocks into clean technical PDF reports."
 readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.11"
 dependencies = [
     "beautifulsoup4>=4.12.0",
